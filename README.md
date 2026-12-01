@@ -8,7 +8,7 @@ Current revision: **6 November 2026 — three laboratory models**: My PPT slides
 · [Calculator-only website](https://faizal-07-script.github.io/raman-tensor-calculator/)
 
 [Download the current Python notebook](https://faizal-07-script.github.io/rotation-raman-tensor-calculation/downloads/261024%20-%20Raman%20Tensor%20Rotation%20Ver%205.0.ipynb?sha=6526c64fb8ce)
-· [Download all Python programs](https://faizal-07-script.github.io/rotation-raman-tensor-calculation/downloads/261024%20-%20Raman%20Tensor%20Rotation%20Ver%205.0.zip?sha=80033bb09849)
+· [Download all Python programs](https://faizal-07-script.github.io/rotation-raman-tensor-calculation/downloads/261024%20-%20Raman%20Tensor%20Rotation%20Ver%205.0.zip?sha=c5950c604646)
 
 The full website contains the introduction, optical-method notes, references,
 22-cell Python tutorial and calculator. The separate `raman-tensor-calculator`
@@ -49,6 +49,10 @@ LaTeX. Individual equations can be copied as LaTeX. The Ag component plots
 are shown separately. For orthorhombic Ag, **Sum Ag Component Intensities**
 adds an extra curve and CSV column for I(xx) + I(yy) + I(zz), following the
 supplied slide. The complete tensor response stays in the separate audit.
+
+For D₂h, select B1g, B2g and B3g, then select **Sum B1g + B2g + B3g
+intensities** to add their combined intensity to the polar plots, equations
+and CSV. The three individual results remain available.
 
 ## Program and sources
 

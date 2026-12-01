@@ -7,7 +7,7 @@ async function initializePython() {
   const base = new URL('./vendor/pyodide/', self.location.href).href;
   self.pythonProgress('Starting Python. The first run may take a moment…');
   importScripts(base + 'pyodide.js');
-  const paths = ['./raman_engine.py', './web_bridge.py', './web-fast.py?v=b984edf08127'];
+  const paths = ['./raman_engine.py', './web_bridge.py?v=5-bg-sum-1', './web-fast.py?v=5-bg-sum-1'];
   const [python, sources] = await Promise.all([
     (async () => {
       const py = await loadPyodide({indexURL: base, stdout: () => {}, stderr: text => {

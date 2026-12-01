@@ -51,6 +51,10 @@ on narrow screens. Silicon (500), VV, is the starting example.
 For orthorhombic Ag, **Sum Ag Component Intensities** adds a plot and CSV
 column for I(xx) + I(yy) + I(zz), following the supplied slide.
 
+For D₂h, select B1g, B2g and B3g, then select **Sum B1g + B2g + B3g
+intensities** to add their combined intensity to the polar plots, equations
+and CSV. The three individual results remain available.
+
 The Python notebook is **261024 - Raman Tensor Rotation Ver 5.0**.
 The scientific engine and downloads match the full website. Run its 22 cells
 in order; each cell prints a completion message. The program ZIP includes

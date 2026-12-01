@@ -315,6 +315,51 @@ def web_include_ag_sum(run, derivation):
         substituted=plot_expression,summary=symbolic_intensity_summary(records),plot_equation=plot_equation))
 
 
+WEB_BG_MODES = ('B1g', 'B2g', 'B3g')
+WEB_BG_SUM = 'B1g + B2g + B3g'
+
+
+def web_include_bg_sum(run, derivation=None):
+    """Add the intensities of three distinct D2h modes at each scan angle."""
+    cfg = run['config']
+    if not cfg.get('show_bg_sum'):
+        return
+    parts = [run['display_channels'][name] for name in WEB_BG_MODES]
+    records = [record for part in parts for record in part['records']]
+    values = {symbol: value for part in parts for symbol, value in part['values'].items()}
+    summed = evaluate_terms(dict(terms=records), values, run['angles'])
+    run['display_channels'][WEB_BG_SUM] = dict(
+        name=WEB_BG_SUM, base_mode=WEB_BG_SUM, source_mode=None, component=None,
+        kind='Sum of three distinct mode intensities', optical=parts[0]['optical'],
+        records=records, values=values, curve=summed['total'], summary=summed['summary'],
+        partner_curves=summed['components'], normalization_group=WEB_BG_SUM)
+    run['display_curves'][WEB_BG_SUM] = summed['total']
+    run['display_summaries'][WEB_BG_SUM] = summed['summary']
+    run['presentation_policy']['Bg sum'] = 'Add the three raw mode intensities at each angle before any display normalization.'
+    if derivation is None:
+        return
+
+    finals = {item['channel']: item for item in derivation['finals']}
+    variable = finals[WEB_BG_MODES[0]]['variable']
+    expression = sp.factor_terms(sum(finals[name]['expression'] for name in WEB_BG_MODES))
+    plot_expression = display_intensity(summed['summary'], variable)
+    plot_equation = r'I_{\mathrm{sum}}(' + raman_latex(variable) + r')\approx ' + raman_latex(plot_expression)
+    trace = CalculationTrace(variable, cfg)
+    trace.entries = derivation['entries']
+    trace.section_number = max(int(entry['step'].split('.')[0]) for entry in trace.entries if 'step' in entry)
+    trace.section('B1g + B2g + B3g intensity sum')
+    trace.tex(r'I_{\mathrm{sum}}=I_{B_{1g}}+I_{B_{2g}}+I_{B_{3g}}',
+              explanation='Add the three calculated intensities at the same scan angle. Each mode keeps its own tensor coefficient.')
+    _lab_tex(trace, plot_equation, 'This is the intensity used for the summed polar curve.',
+             'Sum of distinct mode intensities', analytical='intensity')
+    mathematics = trace.markdown(False)
+    derivation.update(markdown=mathematics, mathematics_markdown=mathematics,
+        explained_markdown=trace.markdown(True), symbol_legend=calculation_symbol_legend(trace.entries),
+        reference_ids=calculation_reference_ids(trace.entries))
+    derivation['finals'].append(dict(channel=WEB_BG_SUM, variable=variable, expression=expression,
+        substituted=plot_expression, summary=symbolic_intensity_summary(records), plot_equation=plot_equation))
+
+
 def web_result(run, derivation, figures):
     rows=[]
     for name,item in run['display_channels'].items():
@@ -364,6 +409,7 @@ def web_calculate(input_json):
     web_progress('Preparing the equations…')
     derivation=detailed_calculation(run)
     web_include_ag_sum(run, derivation)
+    web_include_bg_sum(run, derivation)
     web_progress('Checking the result…')
     run["checking_procedures"]=checking_procedures_for_run(run)
     web_progress('Drawing the figures…')
@@ -476,6 +522,8 @@ def web_configuration(data):
     cfg["framework"]=framework_for(data)
     if data.get("show_ag_sum",data.get("show_full_ag")) is True and cfg.get("point_group")=="D2h" and "Ag" in cfg["modes"]:
         cfg["show_ag_sum"]=True
+    if data.get("show_bg_sum") is True and cfg.get("point_group") == "D2h" and set(WEB_BG_MODES).issubset(cfg["modes"]):
+        cfg["show_bg_sum"] = True
     return prepare_framework_config(cfg)
 
 _lab_web_catalog = web_catalog

@@ -56,6 +56,7 @@ def web_quick_calculate(input_json):
                    ('display_channels', 'display_curves', 'display_summaries', 'presentation_policy')})
     if cfg.get('show_ag_sum'):
         web_fast_ag_sum(display)
+    web_include_bg_sum(display)
     result = web_json(web_plot_payload(display))
     WEB_STATE.update(run=display, base_run=run, derivation=None, figures=[], detail_result=None)
     return result
@@ -79,6 +80,7 @@ def web_prepare_details():
                     ('display_channels', 'display_curves', 'display_summaries', 'presentation_policy')})
         derivation = detailed_calculation(base)
         web_include_ag_sum(base, derivation)
+        web_include_bg_sum(base, derivation)
         web_progress('Checking the result…')
         base['checking_procedures'] = checking_procedures_for_run(base)
         WEB_STATE.update(run=base, derivation=derivation)

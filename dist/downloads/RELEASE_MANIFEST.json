@@ -28,34 +28,34 @@
     "bundle": {
       "filename": "261024 - Raman Tensor Rotation Ver 5.0.zip",
       "canonical": "All_Python_Programs.zip",
-      "sha256": "80033bb098499d988a7fcaf3b24bc773ce2e2f605960d05a328e6d5f6a811878",
-      "size_bytes": 434629
+      "sha256": "c5950c60464605ead400f29ab3fe4aa8cc4e7b7940913345ad7e0b1c163a2150",
+      "size_bytes": 437868
     }
   },
   "assets": {
-    "silicon_startup_input_v5.json": "3ed3ca108eeda551c0e905fd971db027b29ae99f2ef11c831d5c0f2236cf86b6",
-    "Reference_Equation_Checks.json": "97129f122406737072499deb3cfc19d67659a24ffe444cf508ad5a9c9bd898e3",
-    "original_optical_reference.ipynb": "c1fa022ce24803c411a24e9aed8152743da6a8feb29cd7ea3cd69885c31aeee0",
-    "261024 - Raman Tensor Rotation Ver 5.0.py": "f3a7dc2fbc7d01b34f7a7c5ef3d2ad8815b2d80cfe6fa4050c6fb656eb35bb98",
-    "example_input_v5.json": "3ed3ca108eeda551c0e905fd971db027b29ae99f2ef11c831d5c0f2236cf86b6",
     "Optical_Methods_Guide.md": "7335f3ac68221a8722046955e6bd04f7ac0125071cd5e8aa849582e3a253d288",
-    "requirements.txt": "0cb5038254c3346aab5a31db0760daa181dabd4e4efdeeddd54363c25ad647e1",
-    "QUICKSTART.md": "313d441a34687eedf66a73e151e97e857fc0ed884c2fbd63fce1f8e0bcd9310e",
-    "Silicon_Startup_Polar_Plot.png": "023c56b9726ff85f88bfe0bc5c7d635ae496a5554a641977fa62ccb5dae0cb03",
-    "web_bridge.py": "03673d34685fba90cdf6a103456bee8a6609c55c007adb58898fcc1be57e979e",
+    "All_Python_Programs.zip": "7d2e5ccd2af09ad40e2e3740a17e44d9d1a43e3cfc62f4d61970209912cfaf7e",
     "SAITO_FEEDBACK_AUDIT.md": "282ce882ec9f7074e21d99bee5c3f55374e7a42e5ed04e0fd9e5f37f23ec57e6",
+    "261024 - Raman Tensor Rotation Ver 5.0.py": "f3a7dc2fbc7d01b34f7a7c5ef3d2ad8815b2d80cfe6fa4050c6fb656eb35bb98",
     "ROTATION_RAMAN_TENSOR_CALCULATION.py": "f3a7dc2fbc7d01b34f7a7c5ef3d2ad8815b2d80cfe6fa4050c6fb656eb35bb98",
-    "Reference_Equation_Checks.md": "ae516adfd654839f2d53d62c34805a2ca524b02fac2acdac350a2fd1614d4b2f",
-    "Dr_Kumar_Original.ipynb": "661989475b7bd39b1ab57bc4d9d59285ccf903baa24b58a78017d841feba8ec7",
+    "Reference_Equation_Checks.json": "97129f122406737072499deb3cfc19d67659a24ffe444cf508ad5a9c9bd898e3",
+    "Silicon_Startup_Polar_Plot.png": "023c56b9726ff85f88bfe0bc5c7d635ae496a5554a641977fa62ccb5dae0cb03",
     "261024 - Raman Tensor Rotation Ver 5.0.ipynb": "6526c64fb8ce273da1c096e6391886e5a56c48a4763d702fb099884aca223c3a",
-    "sci.mplstyle": "14635df30cd9f8f33431b83dc6700ce51569c28f6e2113d217eb3e60e284bca5",
+    "Dr_Kumar_Original.ipynb": "661989475b7bd39b1ab57bc4d9d59285ccf903baa24b58a78017d841feba8ec7",
+    "raman_engine.py": "4ca2e53e4d082e394c02555e209b4719577d545083ca4046420dd19ec6e92a84",
+    "prepare_calculator_site.py": "510e37cbaefd6ab9c9abc63b00edc3441fe1111fc96ad7d9768f4df1e1cbf4c7",
+    "QUICKSTART.md": "313d441a34687eedf66a73e151e97e857fc0ed884c2fbd63fce1f8e0bcd9310e",
+    "silicon_startup_input_v5.json": "3ed3ca108eeda551c0e905fd971db027b29ae99f2ef11c831d5c0f2236cf86b6",
+    "prepare_content.py": "7e12d2d518d2eec9e3f4eeee5eb7ee3d0df7f27b9d43de97548cb649be601611",
     "ROTATION_RAMAN_TENSOR_CALCULATION.ipynb": "6526c64fb8ce273da1c096e6391886e5a56c48a4763d702fb099884aca223c3a",
     "README.txt": "3871e2022e7ff022ec7a5494dcc40f878dabed898392537699e24c0bca68088a",
-    "raman_engine.py": "4ca2e53e4d082e394c02555e209b4719577d545083ca4046420dd19ec6e92a84",
-    "261024 - Raman Tensor Rotation Ver 5.0.zip": "80033bb098499d988a7fcaf3b24bc773ce2e2f605960d05a328e6d5f6a811878",
+    "web_bridge.py": "a3c51b5c7e05ae4bbc63a6e886131cdb7ee3be764e449c53d24588d598ecadce",
+    "example_input_v5.json": "3ed3ca108eeda551c0e905fd971db027b29ae99f2ef11c831d5c0f2236cf86b6",
+    "requirements.txt": "0cb5038254c3346aab5a31db0760daa181dabd4e4efdeeddd54363c25ad647e1",
     "Symbols_And_References.md": "5830a824a90ee247b87239ad833aad9c58a934b9617e102c669883529741265d",
-    "All_Python_Programs.zip": "da1252b638464e5eebf2335c7a4811800c6905f357317017a019eb74d464da9c",
-    "prepare_content.py": "7e12d2d518d2eec9e3f4eeee5eb7ee3d0df7f27b9d43de97548cb649be601611",
-    "prepare_calculator_site.py": "4fc5b1550b95ed88ef181173eae03254369e8292ef426ab4ce24e2a13512b138"
+    "sci.mplstyle": "14635df30cd9f8f33431b83dc6700ce51569c28f6e2113d217eb3e60e284bca5",
+    "original_optical_reference.ipynb": "c1fa022ce24803c411a24e9aed8152743da6a8feb29cd7ea3cd69885c31aeee0",
+    "261024 - Raman Tensor Rotation Ver 5.0.zip": "c5950c60464605ead400f29ab3fe4aa8cc4e7b7940913345ad7e0b1c163a2150",
+    "Reference_Equation_Checks.md": "ae516adfd654839f2d53d62c34805a2ca524b02fac2acdac350a2fd1614d4b2f"
   }
 }

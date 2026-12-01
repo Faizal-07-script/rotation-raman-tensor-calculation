@@ -118,6 +118,7 @@ window.RAMAN_TRANSLATIONS = {
   "Modulus and phase": ["Modulus dan fase", "模長與相位", "絶対値と位相", "அளவும் கட்டமும்", "Độ lớn và pha"],
   "Coefficient size": ["Besar koefisien", "係數大小", "係数の大きさ", "குணகத்தின் அளவு", "Độ lớn hệ số"],
   "Coefficient phase": ["Fase koefisien", "係數相位", "係数の位相", "குணகத்தின் கட்டம்", "Pha của hệ số"],
+  "Sum B1g + B2g + B3g intensities": ["Jumlahkan intensitas B1g + B2g + B3g", "加總 B1g + B2g + B3g 的強度", "B1g + B2g + B3g の強度を合計", "B1g + B2g + B3g செறிவுகளைக் கூட்டுக", "Cộng cường độ B1g + B2g + B3g"],
   "Sum Ag Component Intensities (xx + yy + zz)": ["Jumlahkan intensitas komponen Ag (xx + yy + zz)", "加總 Ag 分量強度（xx + yy + zz）", "Ag 成分の強度を合計（xx + yy + zz）", "Ag கூறுச் செறிவுகளைக் கூட்டு (xx + yy + zz)", "Cộng cường độ các thành phần Ag (xx + yy + zz)"],
   "Crystal orientation and lattice": ["Orientasi dan kisi kristal", "晶體取向與晶格", "結晶方位と格子", "படிகத் திசையும் அணிக்கோவையும்", "Định hướng và mạng tinh thể"],
   "Orientation input": ["Input orientasi", "取向輸入方式", "方位の入力方法", "திசை உள்ளீடு", "Cách nhập định hướng"],

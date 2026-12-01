@@ -27,7 +27,7 @@ if(document.body.dataset.calculatorOnly==='true'&&!location.hash)history.replace
 class PythonEngine {
   constructor(){this.worker=null;this.pending=new Map();this.sequence=0;this.ready=false;this.loading=null;}
   create(){
-    this.worker=new Worker('./engine-worker.js?v=5-6327dcc10adc');
+    this.worker=new Worker('./engine-worker.js?v=5-62f5c7d388fc');
     this.worker.onmessage=event=>{
       const data=event.data;
       if(data.kind==='progress'){$('#operation-message').textContent=data.message;return;}
@@ -238,6 +238,7 @@ function renderControls(){
       selectField('point-group','Point group',Object.entries(S.catalog.groups).map(([key,g])=>[key,key+' / '+g.symbol]).concat([['CUSTOM','Custom Cartesian 3×3 tensor']]),f.point_group,'The material preset fixes its stated point group.',f.material!=='GENERAL')+
       '<p class="small-note">'+esc(info.note)+'</p>'+(groupInfo?'<p class="small-note"><strong>Axes:</strong> '+esc(groupInfo.axes)+'</p>':'')+
       '<span class="field-label">'+numberedControl('mode-list','Raman modes')+'</span><div class="modes-grid">'+Object.keys(definitions(f)).map(name=>'<label class="checkbox-row"><input type="checkbox" data-mode-select="'+esc(name)+'" '+(f.modes.includes(name)?'checked':'')+'><span>'+esc(name)+'</span></label>').join('')+'</div>';
+    if(f.point_group==='D2h'&&['B1g','B2g','B3g'].every(name=>f.modes.includes(name)))material+=checkbox('show-bg-sum','Sum B1g + B2g + B3g intensities',f.show_bg_sum);
     if(f.point_group==='D2h'&&Object.values(definitions(f)).some(x=>x.irrep==='Ag'))material+=selectField('ag-relation','D2h Ag relation',[['free','Independent a, b, c'],['equal','a = b = c'],['ab','a = b'],['bc','b = c'],['ac','a = c']],S.relation,'Copies the complete complex value; this optional relation is not required by D₂h symmetry.');
     if(f.point_group==='CUSTOM')material+='<div class="field"><label for="custom-tensor">2.6 Custom 3×3 tensor JSON</label><textarea id="custom-tensor" rows="5">'+esc(JSON.stringify(f.custom_tensor||[['1','0','0'],['0','0.8','0'],['0','0','0.6']],null,2))+'</textarea><span class="field-help">Numeric entries or strings such as \"1+0.2j\". Source code is never evaluated.</span></div>';
     else material+=f.modes.map(name=>{
@@ -301,6 +302,7 @@ function readForm(){
   f.material=$('#material')?.value||f.material;f.point_group=$('#point-group')?.value||f.point_group;
   f.modes=$$('[data-mode-select]:checked').map(x=>x.dataset.modeSelect);
   f.show_ag_sum=!!$('#show-ag-sum')?.checked;
+  f.show_bg_sum=f.point_group==='D2h'&&['B1g','B2g','B3g'].every(name=>f.modes.includes(name))&&!!$('#show-bg-sum')?.checked;
   $$('[data-coefficient]').forEach(input=>{const mode=input.dataset.mode,symbol=input.dataset.coefficient;f.mode_values[mode]=f.mode_values[mode]||{};f.mode_values[mode][symbol]=f.mode_values[mode][symbol]||{};if(input.value===''||!Number.isFinite(input.valueAsNumber))throw new Error('Enter a finite coefficient value for '+mode+' '+symbol+'.');f.mode_values[mode][symbol][input.dataset.part]=input.valueAsNumber;});
   f.orientation=$('#orientation-kind')?.value||'hkl';f.lattice=f.lattice.map((x,i)=>valueNumber('lattice-'+i,x));
   if(f.orientation==='matrix')f.T_manual=JSON.parse($('#manual-frame').value);
